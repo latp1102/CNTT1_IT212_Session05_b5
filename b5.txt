@@ -1,0 +1,87 @@
+Chọn B
+Phân tích tại sao phương án B tối ưu nhất
+Phương án B là lựa chọn tốt nhất vì áp dụng đầy đủ 3 nguyên tắc học kiến thức kỹ thuật nâng cao.
+Level-based Explanation (Giải thích đa cấp độ)
+Giải thích AOP theo 2 cấp độ:
+Người mới bắt đầu: sử dụng ví dụ thực tế như bộ lọc camera hoặc trạm kiểm soát giao thông.
+Senior Developer: giải thích các khái niệm chuyên sâu như:
+Aspect
+JoinPoint
+Pointcut
+Advice
+Cross-cutting Concerns
+Giúp người học hiểu từ bản chất đến kỹ thuật triển khai.
+Comparative Analysis (So sánh khái niệm)
+Yêu cầu so sánh AOP và OOP giúp hiểu rõ:
+
+Tiêu chí	OOP	AOP
+Mục đích	Tổ chức nghiệp vụ theo đối tượng	Xử lý chức năng dung chung
+Trọng tâm	Business logic	Cross-cutting concerns
+Ví dụ	UserService, ProductService	Logging, security, transaction
+
+
+Nhờ đó biết khi nào nên dùng AOP thay vì OOP.
+
+Practical Examples (Ví dụ thực tiễn)
+
+Yêu cầu tạo ví dụ thực tế với:
+
+@Aspect
+@Before
+@After
+
+để tự động ghi log cho tất cả Service trong dự án Spring Boot.
+
+Điều này bám sát bài toán thực tế được nêu trong đề.
+
+Lý do loại trừ các phương án còn lại
+Phương án A
+
+"Giải thích Spring AOP là gì và viết cho tôi một ví dụ ghi log bằng Spring AOP."
+
+Nhược điểm:
+
+Không yêu cầu giải thích theo nhiều cấp độ.
+
+Không có so sánh với OOP.
+
+Dễ nhận được câu trả lời ngắn và mang tính định nghĩa.
+
+Chưa hỗ trợ học sâu bản chất khái niệm.
+
+Phương án C
+
+"Hãy viết một class Aspect trong Spring Boot để ghi log khi chạy ứng dụng."
+
+Nhược điểm:
+
+Tập trung vào code ngay từ đầu.
+
+Không giải thích Aspect, Pointcut, Advice.
+
+Không giúp hiểu lý do sử dụng AOP.
+
+Người học dễ sao chép code nhưng không hiểu cơ chế hoạt động.
+
+Mã nguồn Java ví dụ Aspect ghi log
+import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.springframework.stereotype.Component;
+@Aspect
+@Component
+@Slf4j
+public class LoggingAspect {
+    @Before("execution(* com.example.service.*.*(..))")
+    public void beforeMethod(JoinPoint joinPoint) {
+        log.info("Start method: {}",
+                joinPoint.getSignature().getName());
+    }
+    @After("execution(* com.example.service.*.*(..))")
+    public void afterMethod(JoinPoint joinPoint) {
+        log.info("End method: {}",
+                joinPoint.getSignature().getName());
+    }
+}
